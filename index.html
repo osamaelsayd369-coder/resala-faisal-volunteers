@@ -790,11 +790,27 @@
     }
 
     /* ==================== المتطوعون (أدمن) ==================== */
+    /* توحيد نص البحث العربي: شيل التشكيل والتطويل، ووّحد الهمزات (أ إ آ ← ا) والـ ى ← ي والـ ة ← ه */
+    function normSearchText(s){
+      return String(s == null ? "" : s)
+        .replace(/[ً-ٰٟـ]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
     function peopleList(){
       let list = DB.volunteers.slice();
       if(volFilter.committee!=="الكل") list = list.filter(v=>v.committee===volFilter.committee);
       if(volFilter.status!=="الكل") list = list.filter(v=>v.status===volFilter.status);
-      if(volFilter.q) list = list.filter(v=>v.name.includes(volFilter.q) || (v.area||"").includes(volFilter.q) || v.phone.includes(normPhone(volFilter.q)));
+      if(volFilter.q){
+        const q = normSearchText(volFilter.q);
+        const pq = normPhone(volFilter.q);
+        /* شرط الرقم مايتطبقش لو التطبيع رجّع نص فاضي — includes("") دايمًا true وبتطابق الكل */
+        if(q || pq) list = list.filter(v => (q && (normSearchText(v.name).includes(q) || normSearchText(v.area).includes(q))) || (pq && v.phone.includes(pq)));
+      }
       return list;
     }
     function viewPeople(){
