@@ -193,11 +193,17 @@
               <input id="loginPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" />
               <div class="hint">ادخل برقم الفون اللي سجلت بيه في استمارة التطوع — اكتبه بأي صيغة (01… أو ‎+20… أو بالأرقام العربية ٠١…). لو أول مرة خالص، املأ استمارة التسجيل تحت.</div>
             </div>
+            <div class="field">
+              <label for="loginPassword">الباسورد</label>
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="الباسورد اللي اخترته لحسابك" />
+              <div class="hint">الباسورد اللي اخترته وقت التسجيل. لو حسابك مسجل من قبل التحديث ولسه من غير باسورد، دوس «دخول» برقمك وهنخليك تحدد باسوردك الأول وبعدين تدخل على طول.</div>
+            </div>
             <button class="btn btn-brand" type="submit" id="loginBtn">دخول</button>
           </form>
           <div id="loginError" class="hidden" role="alert" style="background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad);border-radius:var(--r-md);padding:10px 14px;font-weight:700;margin-bottom:12px"></div>
           <button class="linklike" id="showRegister" type="button">متطوع جديد؟ سجّل بياناتك من هنا ←</button>
-          <p class="tiny-note">الدخول بيتحقق من سجلات الفرع مباشرة برقمك المسجل — وبياناتك بتظهر لك انت بس.</p>
+          <button class="linklike" id="showAdmin" type="button">دخول الأدمن ←</button>
+          <p class="tiny-note">الدخول بيتحقق من سجلات الفرع مباشرة برقمك وباسوردك — وبياناتك بتظهر لك انت بس.</p>
         </div>
       </div>
 
@@ -209,6 +215,8 @@
           <form id="registerForm">
             <div class="field"><label for="regName">الاسم بالكامل</label><input id="regName" required /></div>
             <div class="field"><label for="regPhone">رقم الموبايل (واتساب)</label><input id="regPhone" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx" /></div>
+            <div class="field"><label for="regPassword">اختار باسورد لحسابك</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="4 أحرف على الأقل" /><div class="hint">هتدخل بيه بعد كده مع رقم موبايلك — احفظه كويس.</div></div>
+            <div class="field"><label for="regPassword2">تأكيد الباسورد</label><input id="regPassword2" type="password" autocomplete="new-password" placeholder="اكتب الباسورد تاني" /></div>
             <div class="field"><label for="regAge">السن</label><input id="regAge" type="number" min="15" max="80" inputmode="numeric" /></div>
             <div class="field"><label for="regEmail">البريد الإلكتروني</label><input id="regEmail" type="email" inputmode="email" placeholder="example@mail.com" /></div>
             <div class="field"><label for="regStudy">الدراسة / الكلية</label><input id="regStudy" placeholder="مثال: طب بشري — الفرقة الرابعة" /></div>
@@ -227,6 +235,36 @@
             <button class="btn btn-brand" type="submit" id="regBtn">إرسال الاستمارة للإدارة</button>
           </form>
           <button class="linklike" id="hideRegister" type="button">رجوع للدخول</button>
+        </div>
+      </div>
+
+      <!-- set password first time -->
+      <div class="login-card hidden" id="setPwCard" style="margin-top:18px">
+        <div class="login-body">
+          <h1 style="font-size:1.3rem">حدد باسورد لحسابك</h1>
+          <p class="sub">حسابك مسجل عندنا بالفعل، ودي أول مرة تدخل بعد التحديث — اختار باسورد لحسابك (4 أحرف على الأقل) وهتدخل على طول.</p>
+          <form id="setPwForm">
+            <div class="field"><label for="setPw1">الباسورد الجديد</label><input id="setPw1" type="password" autocomplete="new-password" placeholder="4 أحرف على الأقل" /></div>
+            <div class="field"><label for="setPw2">تأكيد الباسورد</label><input id="setPw2" type="password" autocomplete="new-password" placeholder="اكتب الباسورد تاني" /></div>
+            <div id="setPwError" class="hidden" role="alert" style="background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad);border-radius:var(--r-md);padding:10px 14px;font-weight:700;margin-bottom:12px"></div>
+            <button class="btn btn-brand" type="submit" id="setPwBtn">حفظ الباسورد والدخول</button>
+          </form>
+          <button class="linklike" id="hideSetPw" type="button">رجوع للدخول</button>
+        </div>
+      </div>
+
+      <!-- admin login -->
+      <div class="login-card hidden" id="adminCard" style="margin-top:18px">
+        <div class="login-body">
+          <h1 style="font-size:1.3rem">دخول الأدمن</h1>
+          <p class="sub">الدخول ده لإدارة الفرع بس — برقم موبايل المسؤول والكود السري الخاص بيه هو لوحده.</p>
+          <form id="adminForm">
+            <div class="field"><label for="adminPhone">رقم موبايل المسؤول</label><input id="adminPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" /></div>
+            <div class="field"><label for="adminPin">الكود السري</label><input id="adminPin" type="password" inputmode="numeric" autocomplete="off" placeholder="الكود السري الخاص بالمسؤول" /></div>
+            <div id="adminError" class="hidden" role="alert" style="background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad);border-radius:var(--r-md);padding:10px 14px;font-weight:700;margin-bottom:12px"></div>
+            <button class="btn btn-brand" type="submit" id="adminBtn">دخول الأدمن</button>
+          </form>
+          <button class="linklike" id="hideAdmin" type="button">رجوع لدخول المتطوعين</button>
         </div>
       </div>
     </div>
@@ -270,6 +308,13 @@
     const API = "https://script.google.com/macros/s/AKfycbyeOPJEEpEBM3d6vf8QUIAl_TLa7TT4X91DE3QrA8iCOI2vTtqlML0wiuSRKzN2kjaf/exec";
     let eventsState = "idle"; // idle | loading | ok | error
 
+    /* الجلسة: بنحفظ التوكن بس في localStorage — الباسورد والـ PIN مبيتخزنوش أبدًا */
+    const TOKEN_KEY = "qf-session-token";
+    const PHONE_KEY = "qf-session-phone";
+    function saveToken(t){ try { if(t) localStorage.setItem(TOKEN_KEY, t); } catch(e){} }
+    function savePhoneFallback(p){ try { if(p) localStorage.setItem(PHONE_KEY, p); } catch(e){} }
+    function clearSavedSession(){ try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(PHONE_KEY); } catch(e){} }
+
     /* JSONP: بديل لما المتصفح يمنع fetch بسبب CORS */
     function jsonp(url){
       return new Promise((resolve, reject) => {
@@ -306,10 +351,17 @@
       }
     }
 
+    /* POST صارم للدخول وأكشنات الأدمن: لازم الرد يرجع مقروء، من غير بديل no-cors */
+    async function apiPostStrict(body){
+      const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)});
+      if(!r.ok) throw new Error("http_" + r.status);
+      return await r.json();
+    }
+
     let localVolSeq = 9000;
     function volunteerFromApi(av){
       return { id:++localVolSeq, name:av.name || "", phone:String(av.phone || ""), committee:av.committee || "",
-        status:av.status === "approved" ? "approved" : "pending", role:"volunteer",
+        status:av.status === "approved" ? "approved" : (av.status === "rejected" ? "rejected" : "pending"), role:"volunteer",
         study:av.faculty || "", area:av.address || "", email:av.email || "", age:av.age || "", history:[], evals:[] };
     }
 
@@ -341,6 +393,39 @@
       if(session) render();
     }
     function retryEvents(){ eventsState = "idle"; loadEvents(); }
+
+    /* بيانات الأدمن بتتجاب من السكربت بالتوكن: المتطوعون والطلبات والرسائل */
+    let adminDataState = "idle";
+    async function loadAdminData(){
+      if(!session || session.role !== "admin" || !session.token) return;
+      const token = session.token;
+      adminDataState = "loading";
+      try {
+        const results = await Promise.all([
+          apiPostStrict({action:"adminListVolunteers", token:token}),
+          apiPostStrict({action:"adminListApplications", token:token}),
+          apiPostStrict({action:"adminListMessages", token:token})
+        ]);
+        const vr = results[0], ar = results[1], mr = results[2];
+        if(vr && vr.ok && Array.isArray(vr.volunteers)){
+          DB.volunteers = vr.volunteers.map(av => ({ id:700000 + (+av.row || 0), row:av.row, name:av.name || "", phone:String(av.phone || ""),
+            committee:av.committee || "", status:(av.status === "approved" || av.status === "rejected") ? av.status : "pending",
+            role:"volunteer", study:av.faculty || "", area:av.address || "", email:av.email || "", age:av.age || "", history:[], evals:[] }));
+        }
+        if(ar && ar.ok && Array.isArray(ar.applications)){
+          DB.applications = ar.applications.map(a => ({ id:800000 + (+a.row || 0), row:a.row, phone:String(a.phone || ""), name:a.name || "",
+            eventId:a.event_id, eventTitle:a.event_title || "", when:a.timestamp || "", status:a.status || "pending", attended:false }));
+        }
+        if(mr && mr.ok && Array.isArray(mr.messages)){
+          DB.messages = mr.messages.map(m => ({ id:600000 + (+m.row || 0), row:m.row, type:"رسالة", text:m.message || "",
+            from:m.name || "", fromKey:"", committee:"", when:m.timestamp || "", read:true }));
+        }
+        adminDataState = "ok";
+      } catch(e) {
+        adminDataState = "error";
+      }
+      if(session && session.role === "admin") render();
+    }
 
     const COMMITTEES = ["التنظيم","الدكاترة","العيادات","الصيدلة","المعمل","التوعية","الاستكشاف والتغذية","الورشة","الدعايا والميديا","HR","أسنان"];
     const commLabel = (c) => (c==="الإدارة" || c==="HR") ? c : "لجنة " + c;
@@ -463,9 +548,13 @@
       $("#whoLine").textContent = s.name + " · " + ROLE_LABEL[s.role] + (s.committee ? " · " + commLabel(s.committee) : "");
       render(); updateBell();
       loadEvents();
+      if(s.role === "admin" && s.token) loadAdminData();
       window.scrollTo(0,0);
     }
     function logout(){
+      const t = session && session.token;
+      if(t) apiPostStrict({action:"logout", token:t}).catch(()=>{});
+      clearSavedSession();
       session = null;
       $("#appView").classList.add("hidden");
       $("#loginView").classList.remove("hidden");
@@ -539,8 +628,9 @@
         + '<div class="stat"><b>'+unread.length+'</b><span>رسائل غير مقروءة</span></div></div>';
       h += '<div class="grid2"><div class="card"><h3>أحدث طلبات الفعاليات</h3>';
       if(!pend.length) h += '<p class="meta">مفيش طلبات قيد المراجعة دلوقتي.</p>';
-      else h += pend.slice(0,4).map(a => { const v = volById(a.volunteerId), e = evById(a.eventId);
-        return '<div class="req-row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="grow"><b>'+esc(v.name)+'</b><div class="meta">'+esc(e.title)+" · "+esc(commLabel(v.committee))+'</div></div><button class="btn btn-ghost btn-sm" type="button" onclick="go(\'requests\')">مراجعة</button></div>'; }).join("");
+      else h += pend.slice(0,4).map(a => { const v = DB.volunteers.find(x=>String(x.phone)===String(a.phone)) || volById(a.volunteerId);
+        const nm = a.name || (v ? v.name : "متطوع"); const tt = a.eventTitle || ((evById(a.eventId)||{}).title || "فعالية"); const cm = v ? commLabel(v.committee) : "";
+        return '<div class="req-row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="grow"><b>'+esc(nm)+'</b><div class="meta">'+esc(tt)+(cm ? " · "+esc(cm) : "")+'</div></div><button class="btn btn-ghost btn-sm" type="button" onclick="go(\'requests\')">مراجعة</button></div>'; }).join("");
       h += '</div><div class="card"><h3>سجل الدخول</h3>';
       if(!DB.loginLog.length) h += '<p class="meta">لسه مفيش دخول متسجل.</p>';
       else h += DB.loginLog.slice(0,6).map(l => '<div class="req-row" style="padding:7px 0;border-bottom:1px solid var(--line)"><div class="grow"><b>'+esc(l.who)+'</b><div class="meta">'+esc(l.role)+'</div></div><span class="meta">'+esc(l.when)+"</span></div>").join("");
@@ -558,7 +648,7 @@
 
     /* ==================== الفعاليات ==================== */
     function eventCard(e){
-      const apps = DB.applications.filter(a=>a.eventId===e.id);
+      const apps = DB.applications.filter(a=>String(a.eventId)===String(e.id));
       let h = '<article class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">'
         + '<span class="chip chip-blue">'+esc(e.type)+"</span>"
         + (e.status==="open" ? '<span class="chip chip-ok">التقديم مفتوح</span>' : '<span class="chip chip-warn">مؤجل</span>')
@@ -570,7 +660,7 @@
         + "<p>"+esc(e.desc)+"</p>";
       if(session.role==="volunteer" && e.status==="open"){
         const me = volById(session.volunteerId);
-        const mine = apps.find(a=>a.volunteerId===session.volunteerId);
+        const mine = apps.find(a=>a.volunteerId===session.volunteerId || (me && String(a.phone)===String(me.phone)));
         if(mine) h += '<div class="actions">'+appStatusChip(mine)+"</div>";
         else if(me && me.status!=="approved") h += '<div class="actions"><span class="chip chip-warn">التقديم بيفتح بعد اعتماد حسابك من الإدارة</span></div>';
         else h += '<div class="actions"><button class="btn btn-brand btn-sm" type="button" onclick="applyEvent('+e.id+')">قدّم على الفعالية دي</button></div>';
@@ -593,11 +683,20 @@
     async function applyEvent(id){
       const me = volById(session.volunteerId);
       if(!me || me.status!=="approved") return toast("التقديم بيفتح بعد ما الإدارة تعتمد حسابك");
-      const exists = DB.applications.some(a=>a.eventId===id && a.volunteerId===session.volunteerId);
+      const exists = DB.applications.some(a=>String(a.eventId)===String(id) && (a.volunteerId===session.volunteerId || String(a.phone)===String(me.phone)));
       if(exists) return toast("انت مقدم على الفعالية دي بالفعل");
       toast("جاري إرسال طلبك للإدارة…");
       try {
-        const res = await apiPost({action:"apply", phone:me.phone, name:me.name, event_id:id});
+        const res = await apiPost({action:"apply", token:session.token || "", phone:me.phone, name:me.name, event_id:id});
+        if(res && res.ok===false && res.error==="auth_required"){
+          toast("جلستك انتهت — سجّل دخول تاني");
+          logout();
+          return;
+        }
+        if(res && res.ok===false && res.error==="event_not_found"){
+          toast("الفعالية دي مش موجودة في سجلات الفرع");
+          return;
+        }
         if(res && res.result==="exists"){
           DB.applications.push({id:nid(), eventId:id, volunteerId:session.volunteerId, status:"pending"});
           toast("انت مقدم على الفعالية دي بالفعل — طلبك مسجل عند الإدارة");
@@ -674,7 +773,12 @@
       const me = volById(session.volunteerId);
       toast("جاري إرسال رسالتك…");
       try {
-        const res = await apiPost({action:"feedback", phone:me ? me.phone : "", name:session.name, message:type + ": " + t});
+        const res = await apiPost({action:"feedback", token:session.token || "", phone:me ? me.phone : "", name:session.name, message:type + ": " + t});
+        if(res && res.ok===false && res.error==="auth_required"){
+          toast("جلستك انتهت — سجّل دخول تاني");
+          logout();
+          return;
+        }
         if(!res || (res.result!=="created" && res.result!=="sent_unverified")) throw new Error("bad_response");
       } catch(err){
         toast("حصلت مشكلة وإحنا بنبعت رسالتك — اتأكد من النت وحاول تاني");
@@ -708,8 +812,35 @@
         return '<div class="card"><button class="person" type="button" onclick="openVolunteer('+v.id+')"><span class="avatar">'+esc(initials(v.name))+'</span><span><span class="nm">'+esc(v.name)+'</span><br><span class="meta">'+esc(commLabel(v.committee))+(v.area?" · "+esc(v.area):"")+'</span><br>'
           + statusChip(v) + " "
           + (v.role==="admin" ? '<span class="chip chip-blue">إدارة الفرع</span>' : "")
-          + "</span></button></div>";
+          + "</span></button>" + quickActionsHtml(v) + "</div>";
       }).join("") + "</div>" + (list.length>120 ? '<p class="meta" style="text-align:center">… ولسه '+(list.length-120)+' متطوع — ضيّق البحث عشان توصل للي عايزه</p>' : "");
+    }
+    function quickActionsHtml(v){
+      if(!session || session.role!=="admin") return "";
+      let h = '<div class="actions" style="margin-top:10px">';
+      if(v.status!=="approved") h += '<button class="btn btn-brand btn-sm" type="button" onclick="quickSetStatus('+v.id+',\'approved\')">قبول</button>';
+      if(v.status!=="rejected") h += '<button class="btn btn-danger-ghost btn-sm" type="button" onclick="quickSetStatus('+v.id+',\'rejected\')">رفض</button>';
+      return h + "</div>";
+    }
+    async function pushVolStatus(v, status){
+      if(session && session.role==="admin" && session.token){
+        const res = await apiPostStrict({action:"adminSetStatus", token:session.token, phone:v.phone, status:status});
+        if(!res || res.ok !== true) throw new Error("bad_response");
+      }
+      v.status = status;
+    }
+    function statusToast(v, status){
+      if(status==="approved") return "اتعتمد حساب " + v.name;
+      if(status==="rejected") return "اترفض حساب " + v.name;
+      return "رجع حساب " + v.name + " لقيد المراجعة";
+    }
+    async function quickSetStatus(id, status){
+      const v = volById(id);
+      if(!v) return;
+      try { await pushVolStatus(v, status); }
+      catch(e){ toast("حصلت مشكلة وإحنا بنبعت القرار — حاول تاني"); return; }
+      toast(statusToast(v, status));
+      render();
     }
     function refreshPeople(){ $("#peopleWrap").innerHTML = peopleHtml(peopleList()); }
     function statusOptions(){
@@ -718,22 +849,32 @@
     }
 
     /* ==================== الطلبات (أدمن) ==================== */
+    function appVol(a){ return DB.volunteers.find(v=>String(v.phone)===String(a.phone)) || volById(a.volunteerId); }
+    function appName(a){ const v = appVol(a); return a.name || (v ? v.name : "متطوع"); }
+    function appTitle(a){ return a.eventTitle || ((evById(a.eventId)||{}).title || "فعالية"); }
     function viewRequests(){
       const pend = DB.applications.filter(a=>a.status==="pending");
       const done = DB.applications.filter(a=>a.status!=="pending");
       let h = '<h2 class="view-title">طلبات التقديم</h2><p class="view-sub">طلبات المتطوعين على الفعاليات — راجعها واقبل أو ارفض، والنتيجة هتظهر للمتطوع في حسابه.</p>';
       h += '<div class="card"><h3>قيد المراجعة ('+pend.length+")</h3>";
       if(!pend.length) h += '<p class="meta">مفيش طلبات قيد المراجعة.</p>';
-      h += pend.map(a => { const v = volById(a.volunteerId), e = evById(a.eventId);
-        return '<div class="req-row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="avatar">'+esc(initials(v.name))+'</span><div class="grow"><b>'+esc(v.name)+'</b><div class="meta">'+esc(e.title)+" · "+esc(commLabel(v.committee))+'</div></div><button class="btn btn-brand btn-sm" type="button" onclick="decideApp('+a.id+',true)">قبول</button><button class="btn btn-danger-ghost btn-sm" type="button" onclick="decideApp('+a.id+',false)">رفض</button></div>'; }).join("");
+      h += pend.map(a => { const v = appVol(a);
+        return '<div class="req-row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="avatar">'+esc(initials(appName(a)))+'</span><div class="grow"><b>'+esc(appName(a))+'</b><div class="meta">'+esc(appTitle(a))+(v ? " · "+esc(commLabel(v.committee)) : "")+'</div></div><button class="btn btn-brand btn-sm" type="button" onclick="decideApp('+a.id+',true)">قبول</button><button class="btn btn-danger-ghost btn-sm" type="button" onclick="decideApp('+a.id+',false)">رفض</button></div>'; }).join("");
       h += '</div><div class="card"><h3>تم البت فيها</h3>';
       if(!done.length) h += '<p class="meta">لسه مفيش.</p>';
-      h += done.map(a => { const v = volById(a.volunteerId), e = evById(a.eventId);
-        return '<div class="req-row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="grow"><b>'+esc(v.name)+'</b><div class="meta">'+esc(e.title)+'</div></div>'+appStatusChip(a)+"</div>"; }).join("");
+      h += done.map(a => {
+        return '<div class="req-row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="grow"><b>'+esc(appName(a))+'</b><div class="meta">'+esc(appTitle(a))+'</div></div>'+appStatusChip(a)+"</div>"; }).join("");
       return h + "</div>";
     }
-    function decideApp(id, ok){
+    async function decideApp(id, ok){
       const a = DB.applications.find(x=>x.id===id);
+      if(!a) return;
+      if(session && session.role==="admin" && session.token){
+        try {
+          const res = await apiPostStrict({action:"adminSetApplication", token:session.token, phone:a.phone, event_id:a.eventId, status: ok ? "approved" : "rejected"});
+          if(!res || res.ok !== true) throw new Error("bad_response");
+        } catch(e){ toast("حصلت مشكلة وإحنا بنبعت قرارك — حاول تاني"); return; }
+      }
       a.status = ok ? "approved" : "rejected";
       toast(ok ? "اتقبل الطلب" : "اترفض الطلب");
       render();
@@ -754,7 +895,32 @@
     function viewProfile(){
       const me = volById(session.volunteerId);
       if(!me) return '<div class="card empty">ملفك لسه بيتجهز</div>';
-      return '<h2 class="view-title">ملفي</h2><p class="view-sub">بياناتك المسجلة عند الفرع وحالة حسابك.</p>' + pendingBanner(me) + volunteerDetail(me);
+      let h = '<h2 class="view-title">ملفي</h2><p class="view-sub">بياناتك المسجلة عند الفرع وحالة حسابك.</p>' + pendingBanner(me) + volunteerDetail(me);
+      if(session.token){
+        h += '<div class="card"><h3>تغيير الباسورد</h3>'
+          + '<div class="field"><label for="cpOld">الباسورد الحالي</label><input id="cpOld" type="password" autocomplete="current-password" /></div>'
+          + '<div class="field"><label for="cpNew">الباسورد الجديد</label><input id="cpNew" type="password" autocomplete="new-password" placeholder="4 أحرف على الأقل" /></div>'
+          + '<div class="field"><label for="cpNew2">تأكيد الباسورد الجديد</label><input id="cpNew2" type="password" autocomplete="new-password" /></div>'
+          + '<button class="btn btn-brand" type="button" onclick="changeMyPassword()">حفظ الباسورد الجديد</button></div>';
+      }
+      return h;
+    }
+    async function changeMyPassword(){
+      const me = volById(session.volunteerId);
+      const oldP = $("#cpOld").value, n1 = $("#cpNew").value, n2 = $("#cpNew2").value;
+      if(n1.length < 4) return toast("الباسورد الجديد لازم يكون 4 أحرف على الأقل");
+      if(n1 !== n2) return toast("الباسورد الجديد وتأكيده مش متطابقين");
+      try {
+        const res = await apiPostStrict({action:"changePassword", phone: me ? me.phone : (session.phone || ""), oldPassword:oldP, newPassword:n1});
+        if(res && res.ok && res.result==="ok"){
+          toast("اتغير الباسورد بنجاح");
+          $("#cpOld").value = ""; $("#cpNew").value = ""; $("#cpNew2").value = "";
+          return;
+        }
+        if(res && res.error==="wrong_password") return toast("الباسورد الحالي غلط");
+        if(res && res.error==="weak_password") return toast("الباسورد الجديد ضعيف — اختار 4 أحرف على الأقل");
+        toast("حصلت مشكلة — حاول تاني");
+      } catch(e){ toast("حصلت مشكلة في الاتصال — حاول تاني"); }
     }
     function volunteerDetail(v){
       const att = v.history.filter(x=>x.attended);
@@ -793,61 +959,97 @@
       let extra = '<dl class="kv">'
         + "<dt>رقم الموبايل</dt><dd>" + esc(v.phone) + "</dd>"
         + "<dt>حالة الحساب</dt><dd>" + esc(statusText(v)) + "</dd></dl>";
-      if(session.role==="admin" && v.status==="pending"){
-        extra += '<div class="actions"><button class="btn btn-brand btn-sm" type="button" onclick="setVolStatus(' + v.id + ',true)">اعتماد الحساب</button><button class="btn btn-danger-ghost btn-sm" type="button" onclick="setVolStatus(' + v.id + ',false)">رفض الحساب</button></div>';
+      if(session.role==="admin"){
+        extra += '<div class="actions">'
+          + (v.status!=="approved" ? '<button class="btn btn-brand btn-sm" type="button" onclick="setVolStatus(' + v.id + ',\'approved\')">اعتماد الحساب</button>' : "")
+          + (v.status!=="rejected" ? '<button class="btn btn-danger-ghost btn-sm" type="button" onclick="setVolStatus(' + v.id + ',\'rejected\')">رفض الحساب</button>' : "")
+          + (v.status!=="pending" ? '<button class="btn btn-ghost btn-sm" type="button" onclick="setVolStatus(' + v.id + ',\'pending\')">إرجاع لقيد المراجعة</button>' : "")
+          + '</div><hr class="divider" /><h3 style="font-size:1rem">إعادة تعيين باسورد المتطوع</h3>'
+          + '<div class="field"><label for="resetPw">باسورد جديد (4 أحرف على الأقل)</label><input id="resetPw" type="password" autocomplete="new-password" /></div>'
+          + '<div class="actions"><button class="btn btn-ghost btn-sm" type="button" onclick="resetVolPassword(' + v.id + ')">تعيين الباسورد الجديد</button></div>';
       }
       openDlg(volunteerDetail(v) + extra + '<div class="actions"><button class="btn btn-ghost btn-sm" type="button" onclick="closeDlg()">إغلاق</button></div>');
     }
-    function setVolStatus(id, ok){
+    async function setVolStatus(id, status){
       const v = volById(id);
-      v.status = ok ? "approved" : "rejected";
-      toast(ok ? "اتعتمد حساب " + v.name : "اترفض حساب " + v.name);
+      if(!v) return;
+      try { await pushVolStatus(v, status); }
+      catch(e){ toast("حصلت مشكلة وإحنا بنبعت القرار — حاول تاني"); return; }
+      toast(statusToast(v, status));
       openVolunteer(id); render();
+    }
+    async function resetVolPassword(id){
+      const v = volById(id);
+      if(!v) return;
+      const np = $("#resetPw").value;
+      if(np.length < 4) return toast("الباسورد الجديد لازم يكون 4 أحرف على الأقل");
+      if(!session.token) return toast("جلستك من غير توكن — سجّل دخول تاني");
+      try {
+        const res = await apiPostStrict({action:"adminResetPassword", token:session.token, phone:v.phone, newPassword:np});
+        if(res && res.ok){ toast("اتعين باسورد جديد لـ " + v.name); $("#resetPw").value = ""; return; }
+        if(res && res.error==="weak_password") return toast("الباسورد ضعيف — اختار 4 أحرف على الأقل");
+        if(res && res.error==="not_found") return toast("المتطوع ده مش موجود في السجلات");
+        toast("حصلت مشكلة — حاول تاني");
+      } catch(e){ toast("حصلت مشكلة في الاتصال — حاول تاني"); }
     }
     function openEventManage(eventId){
       const e = evById(eventId);
-      const apps = DB.applications.filter(a=>a.eventId===eventId);
+      const apps = DB.applications.filter(a=>String(a.eventId)===String(eventId));
       let h = "<h3>" + esc(e.title) + '</h3><p class="meta">' + esc(e.dateLabel) + " · " + esc(e.place) + '</p><hr class="divider" /><h3 style="font-size:1rem">الطلبات (' + apps.length + ")</h3>";
       if(!apps.length) h += '<p class="meta">مفيش طلبات على الفعالية دي لسه.</p>';
-      h += apps.map(a => { const v = volById(a.volunteerId);
-        let row = '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="req-row"><span class="avatar">' + esc(initials(v.name)) + '</span><div class="grow"><b>' + esc(v.name) + '</b><div class="meta">' + esc(commLabel(v.committee)) + "</div></div>" + appStatusChip(a) + "</div>";
+      h += apps.map(a => { const v = appVol(a);
+        let row = '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="req-row"><span class="avatar">' + esc(initials(appName(a))) + '</span><div class="grow"><b>' + esc(appName(a)) + '</b><div class="meta">' + (v ? esc(commLabel(v.committee)) : "") + "</div></div>" + appStatusChip(a) + "</div>";
         if(a.status==="pending") row += '<div class="actions"><button class="btn btn-brand btn-sm" type="button" onclick="decideAppDlg(' + a.id + ',true,' + eventId + ')">قبول</button><button class="btn btn-danger-ghost btn-sm" type="button" onclick="decideAppDlg(' + a.id + ',false,' + eventId + ')">رفض</button></div>';
         if(a.status==="approved") row += '<label class="checkline" style="margin-top:10px"><input type="checkbox" ' + (a.attended?"checked":"") + ' onchange="markAttend(' + a.id + ',this.checked,' + eventId + ')" /><span class="grow">تسجيل الحضور — حضر الفعالية فعلًا</span></label>';
         return row + "</div>"; }).join("");
       h += '<div class="actions"><button class="btn btn-ghost btn-sm" type="button" onclick="closeDlg()">إغلاق</button></div>';
       openDlg(h);
     }
-    function decideAppDlg(id, ok, eventId){
-      const a = DB.applications.find(x=>x.id===id);
-      a.status = ok ? "approved" : "rejected";
-      openEventManage(eventId); render();
+    async function decideAppDlg(id, ok, eventId){
+      await decideApp(id, ok);
+      openEventManage(eventId);
     }
     function markAttend(appId, attended, eventId){
       const a = DB.applications.find(x=>x.id===appId);
-      const v = volById(a.volunteerId), e = evById(a.eventId);
+      const v = appVol(a), e = evById(a.eventId);
       a.attended = attended;
-      v.history = v.history.filter(x=>x.appId!==appId);
-      if(attended) v.history.unshift({appId:appId, event:e.title, when:e.dateLabel, attended:true});
-      toast(attended ? "اتسجل حضور " + v.name : "اتشال تسجيل الحضور");
+      if(v && e){
+        v.history = v.history.filter(x=>x.appId!==appId);
+        if(attended) v.history.unshift({appId:appId, event:e.title, when:e.dateLabel, attended:true});
+      }
+      toast(attended ? "اتسجل حضور " + appName(a) : "اتشال تسجيل الحضور");
       openEventManage(eventId); render();
     }
     function openNewEvent(){
       openDlg("<h3>فعالية جديدة</h3>"
         + '<div class="field"><label for="neTitle">العنوان</label><input id="neTitle" placeholder="مثال: قافلة قرية …" /></div>'
-        + '<div class="field"><label for="neType">النوع</label><select id="neType"><option>قافلة طبية</option><option>مقابلة</option><option>تدريب</option><option>معسكر تدريبي</option><option>اجتماع</option></select></div>'
-        + '<div class="field"><label for="neDate">التاريخ</label><input id="neDate" placeholder="مثال: الجمعة 12 ديسمبر 2026" /></div>'
+        + '<div class="field"><label for="neType">النوع</label><select id="neType"><option value="convoy">قافلة طبية</option><option value="meeting">مقابلة</option><option value="training">تدريب</option><option value="camp">معسكر تدريبي</option><option value="workshop">ورشة</option><option value="other">اجتماع</option></select></div>'
+        + '<div class="field"><label for="neDate">التاريخ</label><input id="neDate" type="date" /></div>'
         + '<div class="field"><label for="neTime">الوقت</label><input id="neTime" placeholder="مثال: التجمع 8 صباحًا" /></div>'
         + '<div class="field"><label for="nePlace">المكان</label><input id="nePlace" placeholder="مثال: فرع فيصل / مكان القافلة" /></div>'
         + '<div class="field"><label for="neCap">العدد المطلوب من المتطوعين</label><input id="neCap" type="number" min="1" value="30" /></div>'
         + '<div class="field"><label for="neDesc">التفاصيل</label><textarea id="neDesc" placeholder="أي تفاصيل المتطوع محتاج يعرفها"></textarea></div>'
         + '<div class="actions"><button class="btn btn-brand btn-sm" type="button" onclick="saveNewEvent()">نشر الفعالية + إشعار للمتطوعين</button><button class="btn btn-ghost btn-sm" type="button" onclick="closeDlg()">إلغاء</button></div>');
     }
-    function saveNewEvent(){
+    async function saveNewEvent(){
       const title = $("#neTitle").value.trim();
       if(!title) return toast("اكتب عنوان الفعالية");
-      DB.events.unshift({id:nid(), title:title, type:$("#neType").value, dateLabel:$("#neDate").value.trim()||"هيتحدد قريبًا",
-        timeLabel:$("#neTime").value.trim()||"—", place:$("#nePlace").value.trim()||"فرع فيصل",
-        desc:$("#neDesc").value.trim()||"التفاصيل هتوصل للمتقدمين بعد القبول.", status:"open", capacity:+$("#neCap").value||30});
+      const payload = { title:title, kind:$("#neType").value, date:$("#neDate").value,
+        time:$("#neTime").value.trim(), location:$("#nePlace").value.trim(),
+        capacity:+$("#neCap").value || 0, description:$("#neDesc").value.trim() };
+      if(session && session.role==="admin" && session.token){
+        try {
+          const res = await apiPostStrict(Object.assign({action:"adminAddEvent", token:session.token}, payload));
+          if(!res || res.ok !== true) throw new Error("bad_response");
+        } catch(e){ toast("حصلت مشكلة وإحنا بننشر الفعالية — حاول تاني"); return; }
+        notify("فعالية جديدة: " + title + " — التقديم مفتوح دلوقتي من قسم الفعاليات.");
+        closeDlg(); toast("اتنشرت الفعالية وظهر إشعار للمتطوعين");
+        eventsState = "idle"; loadEvents(); go("events");
+        return;
+      }
+      DB.events.unshift({id:nid(), title:title, type:KIND_LABEL[payload.kind] || "فعالية", dateLabel:fmtEventDate(payload.date)||"هيتحدد قريبًا",
+        timeLabel:payload.time||"—", place:payload.location||"فرع فيصل",
+        desc:payload.description||"التفاصيل هتوصل للمتقدمين بعد القبول.", status:"open", capacity:payload.capacity||30});
       notify("فعالية جديدة: " + title + " — التقديم مفتوح دلوقتي من قسم الفعاليات.");
       closeDlg(); toast("اتنشرت الفعالية وظهر إشعار للمتطوعين");
       go("events");
@@ -872,26 +1074,53 @@
     $("#regCommittee").innerHTML = COMMITTEES.map(c=>"<option>"+esc(c)+"</option>").join("");
     $("#showRegister").addEventListener("click", ()=>{ $("#registerCard").classList.remove("hidden"); $("#registerCard").scrollIntoView({behavior:"smooth"}); });
     $("#hideRegister").addEventListener("click", ()=> $("#registerCard").classList.add("hidden"));
+    $("#showAdmin").addEventListener("click", ()=>{ $("#adminCard").classList.remove("hidden"); $("#adminCard").scrollIntoView({behavior:"smooth"}); });
+    $("#hideAdmin").addEventListener("click", ()=> $("#adminCard").classList.add("hidden"));
+    $("#hideSetPw").addEventListener("click", ()=> $("#setPwCard").classList.add("hidden"));
     $("#bellBtn").addEventListener("click", openNotifications);
     $("#logoutBtn").addEventListener("click", logout);
+    let pendingPwPhone = "";
+    function enterVolunteer(res){
+      const v = volunteerFromApi(res.volunteer);
+      DB.volunteers = [v];
+      if(res.token){ saveToken(res.token); try { localStorage.removeItem(PHONE_KEY); } catch(e){} }
+      else savePhoneFallback(v.phone);
+      $("#loginPassword").value = "";
+      startSession({role:"volunteer", volunteerId:v.id, name:v.name, committee:v.committee, phone:v.phone, token:res.token || null});
+    }
+    function showSetPassword(phone){
+      pendingPwPhone = phone;
+      $("#registerCard").classList.add("hidden");
+      $("#setPwCard").classList.remove("hidden");
+      $("#setPwCard").scrollIntoView({behavior:"smooth"});
+    }
     $("#loginForm").addEventListener("submit", async (e)=>{
       e.preventDefault();
       const phone = normPhone($("#loginPhone").value);
+      const password = $("#loginPassword").value;
       const errBox = $("#loginError");
       errBox.classList.add("hidden"); errBox.textContent = "";
       if(phone.length < 10) return toast("اكتب رقم موبايل صحيح");
       const btn = $("#loginBtn");
       btn.disabled = true; btn.textContent = "جاري التحقق من سجلات الفرع…";
       try {
-        const res = await apiGet({action:"login", phone:phone});
+        const res = await apiPostStrict({action:"login", phone:phone, password:password});
         if(res && res.ok && res.result==="ok" && res.volunteer){
-          const v = volunteerFromApi(res.volunteer);
-          DB.volunteers = [v];
-          startSession({role:"volunteer", volunteerId:v.id, name:v.name, committee:v.committee, phone:v.phone});
+          enterVolunteer(res);
+          return;
+        }
+        if(res && res.ok && res.result==="need_password"){
+          showSetPassword(phone);
+          toast("حسابك لسه من غير باسورد — حدد باسوردك من تحت وكمل دخول");
+          return;
+        }
+        if(res && res.ok && res.result==="wrong_password"){
+          errBox.textContent = "الباسورد غلط — راجعه وحاول تاني، ولو نسيته تواصل مع إدارة الفرع وهيعيدوا تعيينه ليك.";
+          errBox.classList.remove("hidden");
           return;
         }
         if(res && res.ok && res.result==="not_found"){
-          errBox.textContent = "الرقم ده مش مسجل في سجلات الفرع – سجّل كمتطوع جديد أو جرّب الدخول السريع";
+          errBox.textContent = "الرقم ده مش مسجل في سجلات الفرع – سجّل كمتطوع جديد من الاستمارة تحت.";
           errBox.classList.remove("hidden");
           $("#registerCard").classList.remove("hidden");
           $("#regPhone").value = $("#loginPhone").value;
@@ -906,11 +1135,88 @@
         btn.disabled = false; btn.textContent = "دخول";
       }
     });
+    $("#setPwForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const p1 = $("#setPw1").value, p2 = $("#setPw2").value;
+      const errBox = $("#setPwError");
+      errBox.classList.add("hidden"); errBox.textContent = "";
+      if(p1.length < 4){ errBox.textContent = "الباسورد لازم يكون 4 أحرف على الأقل."; errBox.classList.remove("hidden"); return; }
+      if(p1 !== p2){ errBox.textContent = "الباسورد وتأكيده مش متطابقين."; errBox.classList.remove("hidden"); return; }
+      const btn = $("#setPwBtn");
+      btn.disabled = true; btn.textContent = "جاري حفظ الباسورد…";
+      try {
+        const res = await apiPostStrict({action:"setPassword", phone:pendingPwPhone, password:p1});
+        if(res && res.ok && res.result==="ok" && res.volunteer){
+          $("#setPw1").value = ""; $("#setPw2").value = "";
+          $("#setPwCard").classList.add("hidden");
+          toast("اتحفظ باسوردك — أهلًا بيك");
+          enterVolunteer(res);
+          return;
+        }
+        if(res && res.ok === false && res.error==="has_password"){
+          errBox.textContent = "الحساب ده عنده باسورد بالفعل — ارجع وسجّل دخول بيه.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        if(res && res.ok === false && res.error==="weak_password"){
+          errBox.textContent = "الباسورد ضعيف — اختار 4 أحرف على الأقل.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        if(res && res.ok === false && res.error==="not_found"){
+          errBox.textContent = "الرقم ده مش مسجل في سجلات الفرع.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        throw new Error("bad_response");
+      } catch(err){
+        errBox.textContent = "حصلت مشكلة في الاتصال — اتأكد من النت وحاول تاني.";
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false; btn.textContent = "حفظ الباسورد والدخول";
+      }
+    });
+    $("#adminForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const phone = normPhone($("#adminPhone").value);
+      const pin = $("#adminPin").value;
+      const errBox = $("#adminError");
+      errBox.classList.add("hidden"); errBox.textContent = "";
+      if(phone.length < 10 || !pin){
+        errBox.textContent = "اكتب رقم موبايل المسؤول والكود السري.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      const btn = $("#adminBtn");
+      btn.disabled = true; btn.textContent = "جاري التحقق…";
+      try {
+        const res = await apiPostStrict({action:"adminLogin", phone:phone, pin:pin});
+        if(res && res.ok && res.result==="ok" && res.token){
+          saveToken(res.token);
+          try { localStorage.removeItem(PHONE_KEY); } catch(e2){}
+          $("#adminPin").value = "";
+          $("#adminCard").classList.add("hidden");
+          startSession({role:"admin", name:res.name || "Osama", phone:phone, token:res.token});
+          toast("أهلًا بيك — دخلت كإدارة الفرع");
+          return;
+        }
+        errBox.textContent = "رقم الموبايل أو الكود السري غير صحيح.";
+        errBox.classList.remove("hidden");
+      } catch(err){
+        errBox.textContent = "حصلت مشكلة في الاتصال — اتأكد من النت وحاول تاني.";
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false; btn.textContent = "دخول الأدمن";
+      }
+    });
     $("#registerForm").addEventListener("submit", async (e)=>{
       e.preventDefault();
       const name = $("#regName").value.trim();
       const phone = normPhone($("#regPhone").value);
       if(!name || phone.length < 10) return toast("اكتب الاسم ورقم موبايل صحيح");
+      const pw = $("#regPassword").value, pw2 = $("#regPassword2").value;
+      if(pw.length < 4) return toast("اختار باسورد لحسابك — 4 أحرف على الأقل");
+      if(pw !== pw2) return toast("الباسورد وتأكيده مش متطابقين");
       const btn = $("#regBtn");
       btn.disabled = true; btn.textContent = "جاري إرسال الاستمارة…";
       const payload = { action:"register", name:name,
@@ -918,39 +1224,65 @@
         address: $("#regArea").value.trim(), faculty: $("#regStudy").value.trim(),
         phone: phone, email: $("#regEmail").value.trim(), committee: $("#regCommittee").value,
         hasExperience: $("#regExp").value === "اه", tshirtOk: $("#regTshirt").value,
-        goals: $("#regWhy").value.trim(), heardFrom: $("#regHeard").value, nationality: $("#regNat").value.trim() };
+        goals: $("#regWhy").value.trim(), heardFrom: $("#regHeard").value, nationality: $("#regNat").value.trim(),
+        password: pw };
       try {
         const res = await apiPost(payload);
         if(res && res.result==="exists"){
-          /* الرقم مسجل قبل كده: ندخّله على حسابه الأصلي بدل حساب مكرر */
-          const li = await apiGet({action:"login", phone:phone});
-          if(li && li.ok && li.result==="ok" && li.volunteer){
-            const v = volunteerFromApi(li.volunteer);
-            DB.volunteers = [v];
-            toast("الرقم ده مسجل عندنا بالفعل — دخلناك بحسابك الأصلي");
-            startSession({role:"volunteer", volunteerId:v.id, name:v.name, committee:v.committee, phone:v.phone});
-            return;
-          }
-          throw new Error("login_after_exists_failed");
+          /* الرقم مسجل قبل كده: نوجّهه للدخول بحسابه الأصلي بدل حساب مكرر */
+          toast("الرقم ده مسجل عندنا بالفعل — سجّل دخول بحسابك الأصلي");
+          try {
+            const li = await apiPostStrict({action:"login", phone:phone, password:pw});
+            if(li && li.ok && li.result==="ok" && li.volunteer){
+              toast("الرقم ده مسجل عندنا بالفعل — دخلناك بحسابك الأصلي");
+              enterVolunteer(li);
+              return;
+            }
+            if(li && li.ok && li.result==="need_password"){
+              showSetPassword(phone);
+              toast("حسابك مسجل ولسه من غير باسورد — حدد باسوردك وكمل دخول");
+              return;
+            }
+            if(li && li.ok && li.result==="wrong_password"){
+              $("#loginPhone").value = $("#regPhone").value;
+              window.scrollTo(0,0);
+              toast("الرقم ده مسجل وله باسورد تاني — سجّل دخول بالباسورد بتاعك");
+              return;
+            }
+          } catch(e2){}
+          $("#loginPhone").value = $("#regPhone").value;
+          window.scrollTo(0,0);
+          return;
+        }
+        if(res && res.ok === false && res.error==="missing_password"){
+          toast("لازم تختار باسورد لحسابك — 4 أحرف على الأقل");
+          return;
+        }
+        if(res && res.ok === false && res.error==="missing_fields"){
+          toast("في بيانات ناقصة في الاستمارة — راجعها وحاول تاني");
+          return;
         }
         if(res && res.result==="sent_unverified"){
           /* الرد مش مقروء: نتأكد بالدخول إن التسجيل وصل الشيت */
-          const li = await apiGet({action:"login", phone:phone});
-          if(li && li.ok && li.result==="ok" && li.volunteer){
-            const v = volunteerFromApi(li.volunteer);
-            DB.volunteers = [v];
-            toast("وصلت استمارتك لإدارة الفرع — حسابك قيد المراجعة وهنكلمك على رقمك للتأكيد");
-            startSession({role:"volunteer", volunteerId:v.id, name:v.name, committee:v.committee, phone:v.phone});
-            return;
-          }
+          try {
+            const li = await apiPostStrict({action:"login", phone:phone, password:pw});
+            if(li && li.ok && li.result==="ok" && li.volunteer){
+              toast("وصلت استمارتك لإدارة الفرع — حسابك قيد المراجعة وهنكلمك على رقمك للتأكيد");
+              enterVolunteer(li);
+              return;
+            }
+          } catch(e2){}
           throw new Error("register_unconfirmed");
         }
         if(res && res.result==="created"){
+          $("#regPassword").value = ""; $("#regPassword2").value = "";
+          toast("وصلت استمارتك لإدارة الفرع — حسابك قيد المراجعة وهنكلمك على رقمك للتأكيد");
+          if(res.volunteer){ enterVolunteer(res); return; }
           const v = {id:++localVolSeq, name:name, phone:phone, study:payload.faculty, area:payload.address,
             email:payload.email, age:payload.age, committee:payload.committee, status:"pending", role:"volunteer", history:[], evals:[]};
           DB.volunteers = [v];
-          toast("وصلت استمارتك لإدارة الفرع — حسابك قيد المراجعة وهنكلمك على رقمك للتأكيد");
-          startSession({role:"volunteer", volunteerId:v.id, name:v.name, committee:v.committee, phone:v.phone});
+          if(res.token) saveToken(res.token);
+          startSession({role:"volunteer", volunteerId:v.id, name:v.name, committee:v.committee, phone:v.phone, token:res.token || null});
           return;
         }
         throw new Error("bad_response");
@@ -967,6 +1299,46 @@
         e.target.closest("button").classList.add("on");
       }
     });
+
+    /* استعادة الجلسة بعد الريفريش: التوكن المحفوظ بس، وبنتأكد منه من السكربت بصمت */
+    async function restoreSession(){
+      let token = null;
+      try { token = localStorage.getItem(TOKEN_KEY); } catch(e){}
+      if(token){
+        try {
+          const res = await apiPostStrict({action:"me", token:token});
+          if(res && res.ok && res.result==="ok"){
+            if(res.role==="admin"){
+              startSession({role:"admin", name:res.name || "Osama", token:token});
+              return;
+            }
+            if(res.volunteer){
+              const v = volunteerFromApi(res.volunteer);
+              DB.volunteers = [v];
+              startSession({role:"volunteer", volunteerId:v.id, name:v.name, committee:v.committee, phone:v.phone, token:token});
+              return;
+            }
+          }
+        } catch(e){}
+        try { localStorage.removeItem(TOKEN_KEY); } catch(e){}
+      }
+      /* حالة انتقالية: جلسات السكربت القديم من غير توكن — بنرجعها برقم الموبايل المحفوظ بس */
+      let savedPhone = null;
+      try { savedPhone = localStorage.getItem(PHONE_KEY); } catch(e){}
+      if(savedPhone){
+        try {
+          const res = await apiGet({action:"login", phone:savedPhone});
+          if(res && res.ok && res.result==="ok" && res.volunteer){
+            const v = volunteerFromApi(res.volunteer);
+            DB.volunteers = [v];
+            startSession({role:"volunteer", volunteerId:v.id, name:v.name, committee:v.committee, phone:v.phone, token:null});
+            return;
+          }
+        } catch(e){}
+        try { localStorage.removeItem(PHONE_KEY); } catch(e){}
+      }
+    }
+    restoreSession();
     </script>
   </body>
 </html>
